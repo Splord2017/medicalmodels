@@ -24,74 +24,63 @@
   "properties": {
 
     "name": {
-      "type": ["string", "null"],
+      "type": "string",
       "description": "Name of the 3D printed model"
     },
 
     "license": {
-      "type": ["string", "null"],
+      "type": "string",
       "description": "License information for the model"
     },
 
-   "doi_nih_3dpx": {
-  "description": "NIH 3D Print Exchange DOI or accession identifier",
-  "anyOf": [
-    {
+    "doi_nih_3dpx": {
       "type": "string",
-      "pattern": "^10\\.60705/3dpx/[0-9]+\\.[0-9]+$"
+      "description": "Use for DOI identifier or NIH/3DPX number",
+      "pattern": "^\\s*10\\.60705/3dpx/[0-9]+\\.[0-9]+$"
     },
-    {
-      "type": "string",
-      "pattern": "^3DPX-[0-9]{6}$"
-    },
-    {
-      "type": "null"
-    }
-  ]
-},
 
     "image_atomized": {
-      "type": ["array", "null"],
+      "type": "array",
       "description": "Array of URLs to atomized/detailed images",
       "items": { "type": "string", "format": "uri" }
     },
 
     "image_assembly": {
-      "type": ["array", "null"],
+      "type": "array",
       "description": "Array of URLs to assembly images or videos",
       "items": { "type": "string", "format": "uri" }
     },
 
     "assembly_instructions": {
-      "type": ["string", "null"],
+      "type": "string",
       "description": "Assembly instructions, or notes not covered in the assembly images/videos"
     },
 
     "purchase_materials": {
-      "type": ["string", "null"],
+      "type": "string",
       "description": "Reference to materials purchase list"
     },
 
     "keywords": {
       "type": "array",
       "description": "Array of keywords and codes related to the model",
-      "items": { "type": ["string", "null"] }
+      "items": { "type": "string" }
     },
 
     "compatible_with": {
       "type": "array",
       "description": "Other models with compatible modular design",
-      "items": { "type": ["string", "null"] }
+      "items": { "type": "string" }
     },
 
     "hazards": {
-      "type": ["array", "null"],
+      "type": "array",
       "description": "Potential hazards or safety considerations",
-      "items": { "type": ["string", "null"] }
+      "items": { "type": "string" }
     },
 
     "abstract": {
-      "type": ["string", "null"],
+      "type": "string",
       "description": "Brief description of the model"
     },
 
@@ -105,115 +94,118 @@
 
         "required": [
           "id",
-          "name",
+          "authors",
+	  "creation_date",
           "file_format",
           "file_name",
+	  "file_size_mb",
+	  "atomized_model_reference",
+	  "model_version",
+	  "color",
           "layer_height_mm",
           "wall_thickness_mm",
+          "wall_line_count",
           "top_thickness_mm",
+          "top_layers_count",
           "bottom_thickness_mm",
+          "bottom_layers_count",
           "infill_percent",
+          "support_pattern",
           "support",
           "build_plate_adhesion_required",
+	  "support_adhesion",
           "bed_glue",
           "dimensions"
         ],
 
         "properties": {
 
-          "id": { "type": ["string", "null"] },
-          "name": { "type": ["string", "null"] },
-          "description": { "type": ["string", "null"] },
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
 
           "authors": {
             "type": "array",
-            "items": { "type": ["string", "null"] },
+            "items": { "type": "string" },
             "minItems": 1
           },
 
           "creation_date": {
-	   "anyOf":[
-            {
             "type": "string",
             "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
           },
-	  {
-	    "type": "null"
-	  }
-	]
-	},
 
           "file_format": {
-            "type": ["string", "null"],
-            "enum": ["STL", "OBJ", "PLY", "3MF", "AMF", "GCODE", "none", null]
+            "type": "string",
+            "enum": ["STL", "OBJ", "PLY", "3MF", "AMF", "GCODE"]
           },
 
-          "file_name": { "type": ["string", "null"] },
-          "file_size_mb": { "type": ["number", "null"], "minimum": 0 },
+          "file_name": { "type": "string" },
+          "file_size_mb": { "type": "number", "minimum": 0 },
 
           "atomized_model_reference": {
-            "type": ["string", "number", "null"],
-            "description": "Reference label linking the component to the atomized figure or file. May include numbers, letters, symbols, or other repository-specific identifiers."
+            "type": "integer",
+            "minimum": 1
           },
 
-          "model_version": { "type": ["number", "null"], "minimum": 0 },
+          "model_version": { "type": "number", "minimum": 0 },
 
-          "color": { "type": ["string", "null"] },
+          "color": { "type": "string" },
 
           "layer_height_mm": {
-            "type": ["number", "null"],
+            "type": "number",
             "minimum": 0.05,
             "maximum": 0.5
           },
 
-          "wall_thickness_mm": { "type": ["number", "null"], "minimum": 0 },
-          "wall_line_count": { "type": ["number", "null"], "minimum": 0 },
+          "wall_thickness_mm": { "type": "number", "minimum": 0 },
+          "wall_line_count": { "type": "number", "minimum": 0 },
 
-          "horizontal_expansion_mm": { "type": ["number", "null"], "minimum": 0 },
+          "horizontal_expansion_mm": { "type": "number", "minimum": 0 },
 
-          "top_thickness_mm": { "type": ["number", "null"], "minimum": 0 },
-          "top_layers_count": { "type": ["number", "null"], "minimum": 0 },
+          "top_thickness_mm": { "type": "number", "minimum": 0 },
+          "top_layers_count": { "type": "number", "minimum": 0 },
 
-          "bottom_thickness_mm": { "type": ["number", "null"], "minimum": 0 },
-          "bottom_layers_count": { "type": ["number", "null"], "minimum": 0 },
+          "bottom_thickness_mm": { "type": "number", "minimum": 0 },
+          "bottom_layers_count": { "type": "number", "minimum": 0 },
 
           "infill_percent": {
-            "type": ["number", "null"],
+            "type": "number",
             "minimum": 0,
             "maximum": 100
           },
 
           "support_pattern": {
-            "type": ["string", "null"],
+            "type": "string",
             "enum": [
               "cubic", "lines", "triangles", "trihexagon", "grid",
               "cubicsubdivision", "octet", "quartercubic", "concentric",
-              "zigzag", "cross", "cross3d", "gyroid", "lightning", "none", null
+              "zigzag", "cross", "cross3d", "gyroid", "lightning"
             ]
           },
 
           "support": {
             "type": "object",
             "properties": {
-              "generate_support": { "type": ["boolean", "null"] },
-              "support_structure": { "type": ["string", "null"] },
-              "support_placement": { "type": ["string", "null"] },
+              "generate_support": { "type": "boolean" },
+              "support_structure": { "type": "string" },
+              "support_placement": { "type": "string" },
               "support_overhang_angle_degree": {
-                "type": ["number", "null"],
+                "type": "number",
                 "minimum": 0,
                 "maximum": 90
               }
             }
           },
 
-          "build_plate_adhesion_required": { "type": ["boolean", "null"] },
+          "build_plate_adhesion_required": { "type": "boolean" },
 
-          "support_adhesion": { "type": ["string", "null"] },
+          "support_adhesion": { "type": "string" },
 
-          "bed_glue": { "type": ["boolean", "null"] },
+          "bed_glue": { "type": "boolean" },
 
           "dimensions": {
-            "type": ["object", "null"],
+            "type": "object",
             "required": [
               "length_x_mm",
               "width_y_mm",
@@ -227,24 +219,24 @@
               "print_rotation_degrees"
             ],
             "properties": {
-              "length_x_mm": { "type": ["number", "null"] },
-              "width_y_mm": { "type": ["number", "null"] },
-              "height_z_mm": { "type": ["number", "null"] },
+              "length_x_mm": { "type": "number" },
+              "width_y_mm": { "type": "number" },
+              "height_z_mm": { "type": "number" },
 
-              "filament_length_m": { "type": ["number", "null"] },
-              "filament_mass_g": { "type": ["number", "null"] },
-              "print_time_min": { "type": ["number", "null"] },
+              "filament_length_m": { "type": "number" },
+              "filament_mass_g": { "type": "number" },
+              "print_time_min": { "type": "number" },
 
-              "print_orientation_x_axis_mm": { "type": ["number", "null"] },
-              "print_orientation_y_axis_mm": { "type": ["number", "null"] },
-              "print_orientation_z_axis_mm": { "type": ["number", "null"] },
+              "print_orientation_x_axis_mm": { "type": "number" },
+              "print_orientation_y_axis_mm": { "type": "number" },
+              "print_orientation_z_axis_mm": { "type": "number" },
 
               "print_rotation_degrees": {
                 "type": "object",
                 "properties": {
-                  "x": { "type": ["number", "null"] },
-                  "y": { "type": ["number", "null"] },
-                  "z": { "type": ["number", "null"] }
+                  "x": { "type": "number" },
+                  "y": { "type": "number" },
+                  "z": { "type": "number" }
                 }
               }
             }
@@ -272,32 +264,31 @@
 
       "properties": {
 
-        "printer": { "type": ["string", "null"] },
+        "printer": { "type": "string" },
 
         "material": {
-          "type": ["array", "null"],
-	  "items": { "type": "string"
-	}
+          "type": "string",
+          "enum": ["PLA", "ABS", "PETG", "TPU", "NYLON", "ASA", "PC", "PVA", "HIPS"]
         },
 
         "material_size_mm": {
-          "type": ["number", "null"],
-          "enum": [1.75, 2.85, 3.0, null]
+          "type": "number",
+          "enum": [1.75, 2.85, 3.0]
         },
 
         "nozzle_size_mm": {
-          "type": ["number", "null"],
+          "type": "number",
           "minimum": 0
         },
 
         "nozzle_temp_celsius": {
-          "type": ["number", "null"],
+          "type": "number",
           "minimum": 150,
           "maximum": 300
         },
 
         "bed_temp_celsius": {
-          "type": ["number", "null"],
+          "type": "number",
           "minimum": 0,
           "maximum": 150
         },
@@ -305,16 +296,16 @@
         "extrusion_path_parameters": {
           "type": "object",
           "properties": {
-            "line_width": { "type": ["number", "null"], "minimum": 0 },
-            "flow_percent": { "type": ["number", "null"], "minimum": 0 },
-            "print_speed_mm_s": { "type": ["number", "null"], "minimum": 0 },
-            "travel_speed_mm_s": { "type": ["number", "null"], "minimum": 0 },
-            "initial_layer_speed_mm_s": { "type": ["number", "null"], "minimum": 0 }
+            "line_width": { "type": "number", "minimum": 0 },
+            "flow_percent": { "type": "number", "minimum": 0 },
+            "print_speed_mm_s": { "type": "number", "minimum": 0 },
+            "travel_speed_mm_s": { "type": "number", "minimum": 0 },
+            "initial_layer_speed_mm_s": { "type": "number", "minimum": 0 }
           }
         },
 
         "fan_speed_percent": {
-          "type": ["number", "null"],
+          "type": "number",
           "minimum": 0,
           "maximum": 100
         },
@@ -323,17 +314,10 @@
           "type": "object",
           "required": ["name", "version"],
           "properties": {
-            "name": { "type": ["string", "null"] },
+            "name": { "type": "string" },
             "version": {
-		"anyOf": [
-		{
               "type": "string",
               "pattern": "^[0-9]+(\\.[0-9]+)*$"
-		},
-		{
-		"type": "null"
-		}
-		]
             }
           }
         },
@@ -342,24 +326,17 @@
           "type": "object",
           "required": ["name", "version"],
           "properties": {
-            "name": { "type": ["string", "null"] },
+            "name": { "type": "string" },
             "version": {
-	    "anyOf": [
-		{
               "type": "string",
               "pattern": "^[0-9]+(\\.[0-9]+)*$"
-		},
-		{
-		"type": "null"
-		}
-		]
             }
           }
         },
 
         "postprocessing": {
           "type": "array",
-          "items": { "type": ["string", "null"] }
+          "items": { "type": "string" }
         }
       }
     }
