@@ -30,7 +30,7 @@
     "doi_nih_3dpx": {
       "type": "string",
       "description": "Use for DOI identifier or NIH/3DPX number",
-      "pattern": "^\\s*10\\.60705/3dpx/[0-9]+\\.[0-9]+$"
+      "pattern": "^\\s*(?:10\\.60705/3dpx/[0-9]+\\.[0-9]+|3DPX-[0-9]+)\\s*$"
     },
     "image_atomized": {
       "type": "array",
@@ -156,45 +156,54 @@
             "type": "string"
           },
           "layer_height_mm": {
-            "type": "number",
+            "type": ["number", "null"],
             "minimum": 0.05,
-            "maximum": 0.5
+            "maximum": 0.5,
+            "description": "null is an unreported or unknown value."
           },
           "wall_thickness_mm": {
-            "type": "number",
-            "minimum": 0
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "null is an unreported or unknown value."
           },
           "wall_line_count": {
-            "type": "number",
-            "minimum": 0
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "null is an unreported or unknown value."
           },
           "horizontal_expansion_mm": {
-            "type": "number",
-            "minimum": 0
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "null is an unreported or unknown value."
           },
           "top_thickness_mm": {
-            "type": "number",
-            "minimum": 0
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "null is an unreported or unknown value."
           },
           "top_layers_count": {
-            "type": "number",
-            "minimum": 0
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "null is an unreported or unknown value."
           },
           "bottom_thickness_mm": {
-            "type": "number",
-            "minimum": 0
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "null is an unreported or unknown value."
           },
           "bottom_layers_count": {
-            "type": "number",
-            "minimum": 0
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "null is an unreported or unknown value."
           },
           "infill_percent": {
-            "type": "number",
+            "type": ["number", "null"],
             "minimum": 0,
-            "maximum": 100
+            "maximum": 100,
+            "description": "null is an unreported or unknown value."
           },
           "support_pattern": {
-            "type": "string",
+            "type": ["string", "null"],
             "enum": [
               "cubic",
               "lines",
@@ -209,8 +218,11 @@
               "cross",
               "cross3d",
               "gyroid",
-              "lightning"
-            ]
+              "lightning",
+              "none",
+              null
+            ],
+            "description": "null is an unreported or unknown value."
           },
           "support": {
             "type": "object",
@@ -232,13 +244,16 @@
             }
           },
           "build_plate_adhesion_required": {
-            "type": "boolean"
+            "type": ["boolean", "null"],
+            "description": "null is an unreported or unknown value."
           },
           "support_adhesion": {
-            "type": "string"
+            "type": ["string", "null"],
+            "description": "null is an unreported or unknown value."
           },
           "bed_glue": {
-            "type": "boolean"
+            "type": ["boolean", "null"],
+            "description": "null is an unreported or unknown value."
           },
           "dimensions": {
             "type": "object",
@@ -265,13 +280,16 @@
                 "type": "number"
               },
               "filament_length_m": {
-                "type": "number"
+                "type": ["number", "null"],
+                "description": "null is an unreported or unknown value."
               },
               "filament_mass_g": {
-                "type": "number"
+                "type": ["number", "null"],
+                "description": "null is an unreported or unknown value."
               },
               "print_time_min": {
-                "type": "number"
+                "type": ["number", "null"],
+                "description": "null is an unreported or unknown value."
               },
               "print_orientation_x_axis_mm": {
                 "type": "number"
@@ -321,17 +339,41 @@
           "type": "string"
         },
         "material": {
-          "type": "string",
-          "enum": [
-            "PLA",
-            "ABS",
-            "PETG",
-            "TPU",
-            "NYLON",
-            "ASA",
-            "PC",
-            "PVA",
-            "HIPS"
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "PLA",
+                "ABS",
+                "PETG",
+                "TPU",
+                "NYLON",
+                "ASA",
+                "PC",
+                "PVA",
+                "HIPS",
+                "FILAFLEX"
+              ]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PLA",
+                  "ABS",
+                  "PETG",
+                  "TPU",
+                  "NYLON",
+                  "ASA",
+                  "PC",
+                  "PVA",
+                  "HIPS",
+                  "FILAFLEX"
+                ]
+              }
+            }
           ]
         },
         "material_size_mm": {
@@ -339,59 +381,70 @@
           "enum": [1.75, 2.85, 3.0]
         },
         "nozzle_size_mm": {
-          "type": "number",
-          "minimum": 0
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "null is an unreported or unknown value."
         },
         "nozzle_temp_celsius": {
-          "type": "number",
+          "type": ["number", "null"],
           "minimum": 150,
-          "maximum": 300
+          "maximum": 300,
+          "description": "null is an unreported or unknown value."
         },
         "bed_temp_celsius": {
-          "type": "number",
+          "type": ["number", "null"],
           "minimum": 0,
-          "maximum": 150
+          "maximum": 150,
+          "description": "null is an unreported or unknown value."
         },
         "extrusion_path_parameters": {
           "type": "object",
           "properties": {
             "line_width": {
-              "type": "number",
-              "minimum": 0
+              "type": ["number", "null"],
+              "minimum": 0,
+              "description": "null is an unreported or unknown value."
             },
             "flow_percent": {
-              "type": "number",
-              "minimum": 0
+              "type": ["number", "null"],
+              "minimum": 0,
+              "description": "null is an unreported or unknown value."
             },
             "print_speed_mm_s": {
-              "type": "number",
-              "minimum": 0
+              "type": ["number", "null"],
+              "minimum": 0,
+              "description": "null is an unreported or unknown value."
             },
             "travel_speed_mm_s": {
-              "type": "number",
-              "minimum": 0
+              "type": ["number", "null"],
+              "minimum": 0,
+              "description": "null is an unreported or unknown value."
             },
             "initial_layer_speed_mm_s": {
-              "type": "number",
-              "minimum": 0
+              "type": ["number", "null"],
+              "minimum": 0,
+              "description": "null is an unreported or unknown value."
             }
           }
         },
         "fan_speed_percent": {
-          "type": "number",
+          "type": ["number", "null"],
           "minimum": 0,
-          "maximum": 100
+          "maximum": 100,
+          "description": "null is an unreported or unknown value."
         },
         "computer_aided_design_software": {
           "type": "object",
           "required": ["name", "version"],
           "properties": {
             "name": {
-              "type": "string"
+              "type": ["string", "null"],
+              "description": "null is an unreported or unknown value."
             },
             "version": {
-              "type": "string",
-              "pattern": "^[0-9]+(\\.[0-9]+)*$"
+              "type": ["string", "null"],
+              "pattern": "^[0-9]+(\\.[0-9]+)*$",
+              "description": "null is an unreported or unknown value."
             }
           }
         },
@@ -403,8 +456,9 @@
               "type": "string"
             },
             "version": {
-              "type": "string",
-              "pattern": "^[0-9]+(\\.[0-9]+)*$"
+              "type": ["string", "null"],
+              "pattern": "^[0-9]+(\\.[0-9]+)*$",
+              "description": "null is an unreported or unknown value."
             }
           }
         },
