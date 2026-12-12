@@ -1,19 +1,19 @@
 {
   "$schema": "../schemas/model.schema.json",
   "name": "Flexy Hand by Gyrobot Ltd",
-  "license": "Creative Commons Attribution CC_BY_NC_SA_4.0",
+  "license": "Creative Commons Attribution CC-BY-NC-SA-4.0",
   "doi_nih_3dpx": "3DPX-000502",
   "image_atomized": ["https://3d.nih.gov/entries/download/502/2"],
   "image_assembly": [
     "https://www.thingiverse.com/thing:242639",
     "http://youtu.be/K8mtqPTJ-Ys"
   ],
-  "purchase_materials": "Patella_Reduction_Purchases_Itemized.xlsx",
+  "purchase_materials": null,
   "keywords": [
     "Alex",
     "Armory",
     "e-NABLE",
-    "FLexy-Hand",
+    "Flexy-Hand",
     "Gyrobot",
     "Hand",
     "Steve Wood",
@@ -52,7 +52,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -100,7 +100,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -148,7 +148,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -196,7 +196,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -244,7 +244,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -292,7 +292,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -340,7 +340,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -388,7 +388,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -437,7 +437,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -462,7 +462,7 @@
 
     {
       "id": "4-2",
-      "name": "Right_Middle_Phalanx",
+      "name": "Ring_Middle_Phalanx",
       "description": "print finger segments either vertically (as modelled) or horizontally with support",
       "authors": ["Gyrobot", "Flexy-Hand", "Steve Wood"],
       "creation_date": "2014-03-14",
@@ -486,7 +486,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -535,7 +535,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -583,7 +583,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -609,7 +609,7 @@
       "id": "5-2",
       "name": "Small_Middle_Phalanx",
       "description": "print finger segments either vertically (as modelled) or horizontally with support",
-      "authors": ["Gyrobot", "Flexy-Hand", "Steve Wood"],
+      "authors": ["Gyrobot", "Steve Wood"],
       "creation_date": "2014-03-14",
       "file_format": "STL",
       "file_name": "5-2.stl",
@@ -631,7 +631,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -657,7 +657,7 @@
       "id": "5-3",
       "name": "Small Distal Phalanx",
       "description": "print finger segments either vertically (as modelled) or horizontally with support",
-      "authors": ["Gyrobot", "Flexy-Hand", "Steve Wood"],
+      "authors": ["Gyrobot", "Steve Wood"],
       "creation_date": "2014-03-14",
       "file_format": "STL",
       "file_name": "5-3.stl",
@@ -679,7 +679,7 @@
         "generate_support": true,
         "support_structure": "normal",
         "support_placement": "everywhere",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -705,7 +705,7 @@
       "id": "6",
       "name": "Hand_Body",
       "description": "Print hand body without support",
-      "authors": ["Gyrobot", "Flexy-Hand", "Steve Wood"],
+      "authors": ["Gyrobot", "Steve Wood"],
       "creation_date": "2014-03-14",
       "file_format": "STL",
       "file_name": "6.stl",
@@ -727,7 +727,7 @@
         "generate_support": false,
         "support_structure": "none",
         "support_placement": "none",
-        "support_overhang_angle_degree": 0
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -753,7 +753,7 @@
       "id": "7",
       "name": "Palmar_Digital",
       "description": "Print 4 and print hinges segments without support",
-      "authors": ["Gyrobot", "Flexy-Hand", "Steve Wood"],
+      "authors": ["Gyrobot", "Steve Wood"],
       "creation_date": "2014-03-14",
       "file_format": "STL",
       "file_name": "7.stl",
@@ -773,9 +773,9 @@
       "support_pattern": "none",
       "support": {
         "generate_support": false,
-        "support_structure": "None",
-        "support_placement": "None",
-        "support_overhang_angle_degree": 0
+        "support_structure": "none",
+        "support_placement": "none",
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
@@ -801,7 +801,7 @@
       "id": "8",
       "name": "Proximal_and_Distal_Interphalangeal",
       "description": "Print 11",
-      "authors": ["Gyrobot", "Flexy-Hand", "Steve Wood"],
+      "authors": ["Gyrobot", "Steve Wood"],
       "creation_date": "2014-03-14",
       "file_format": "STL",
       "file_name": "8.stl",
@@ -821,9 +821,9 @@
       "support_pattern": "none",
       "support": {
         "generate_support": false,
-        "support_structure": "None",
-        "support_placement": "None",
-        "support_overhang_angle_degree": 0
+        "support_structure": "none",
+        "support_placement": "none",
+        "support_overhang_angle_degree": null
       },
       "build_plate_adhesion_required": null,
       "support_adhesion": null,
