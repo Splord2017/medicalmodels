@@ -53,7 +53,7 @@
       "description": "Assembly instructions, or notes not covered in the assembly images/videos"
     },
     "purchase_materials": {
-      "type": "string",
+      "type": ["string", "null"]
       "description": "Reference to materials purchase list"
     },
     "keywords": {
@@ -237,7 +237,7 @@
                 "type": "string"
               },
               "support_overhang_angle_degree": {
-                "type": "number",
+                "type": ["number","null"],
                 "minimum": 0,
                 "maximum": 90
               }
