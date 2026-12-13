@@ -117,6 +117,14 @@ MedicalModels/
 
 This work is licensed under the **Creative Commons Attribution 4.0 International License** (CC BY 4.0).
 
+Original materials developed for this repository, including the metadata schema, supporting documentation, and patella reduction model, are licensed under the Creative Commons Attribution 4.0 International License (CC-BY-4.0), unless otherwise specified.
+
+Third-party models and associated materials retain their original licenses and attribution requirements. The applicable model license is identified in the license field of each model's JSON metadata record.
+
+Inclusion of a third-party model or its metadata in this repository does not supersede or modify its original licensing terms
+Repository license: https://creativecommons.org/licenses/by/4.0/
+Flexy-Hand model license: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
 This means you are free to:
 
 - **Share** - copy and redistribute the material in any medium or format
